@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Dual YouTube Player with Delay</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      padding: 20px;
+    }
+    iframe {
+      width: 560px;
+      height: 315px;
+      margin-right: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <div>
+    <iframe
+      id="video1"
+      src="https://www.youtube.com/embed/E2hZDzJp9Pc?enablejsapi=1"
+      frameborder="0"
+      allow="autoplay; encrypted-media"
+      allowfullscreen>
+    </iframe>
+
+    <iframe
+      id="video2"
+      src="https://www.youtube.com/embed/nBWrRuJ0a4g?enablejsapi=1"
+      frameborder="0"
+      allow="autoplay; encrypted-media"
+      allowfullscreen>
+    </iframe>
+  </div>
+
+  <script>
+    let player1, player2;
+    let player1Ready = false;
+    let player2Ready = false;
+
+    function onYouTubeIframeAPIReady() {
+      player1 = new YT.Player('video1', {
+        playerVars: {
+          'autoplay': 1
+        },
+        events: {
+          'onReady': onPlayer1Ready
+        }
+      });
+      player2 = new YT.Player('video2', {
+        playerVars: {
+          'autoplay': 1
+        },
+        events: {
+          'onReady': onPlayer2Ready
+        }
+      });
+    }
+
+    function onPlayer1Ready(event) {
+      player1Ready = true;
+      checkAutoplay();
+    }
+
+    function onPlayer2Ready(event) {
+      player2Ready = true;
+      checkAutoplay();
+    }
+
+    function checkAutoplay() {
+      if (player1Ready && player2Ready) {
+        play();
+      }
+    }
+
+    function play() {
+      const delay = 9100;
+
+      player1.playVideo();
+      setTimeout(() => {
+        player2.playVideo();
+      }, delay);
+    }
+
+    // Load YouTube IFrame API
+    const tag = document.createElement('script');
+    tag.src = "https://www.youtube.com/iframe_api";
+    document.body.appendChild(tag);
+  </script>
+
+</body>
+</html>
